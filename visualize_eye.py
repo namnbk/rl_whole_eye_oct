@@ -17,9 +17,9 @@ is not part of the release, so the retina cannot be placed in the same
 coordinate frame as the anterior point cloud.
 
 Usage:
-    python visualize_eye.py data/6aa9bd739ab3
-    python visualize_eye.py data/6aa9bd739ab3 --scan 001 --views pointcloud anterior
-    python visualize_eye.py data/6aa9bd739ab3 --screenshot out/   # save PNGs, no GUI
+    python visualize_eye.py <data_dir>/6aa9bd739ab3
+    python visualize_eye.py <data_dir>/6aa9bd739ab3 --scan 001 --views pointcloud anterior
+    python visualize_eye.py <data_dir>/6aa9bd739ab3 --screenshot out/   # save PNGs, no GUI
 
 Requires: numpy, tifffile, napari (with a Qt backend), scipy (optional, smoothing).
 """
@@ -258,7 +258,7 @@ def view_retina(napari, patient_dir: Path, prefix: str, title: str, downsample: 
 # ------------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("patient_dir", type=Path, help="Folder named by pid_hash, e.g. data/6aa9bd739ab3")
+    ap.add_argument("patient_dir", type=Path, help="Folder named by pid_hash, e.g. <data_dir>/6aa9bd739ab3")
     ap.add_argument("--scan", help="Scan index, e.g. 000 (default: first scan with a point cloud)")
     ap.add_argument("--views", nargs="+", choices=["pointcloud", "anterior", "retina"],
                     default=["pointcloud", "anterior", "retina"])

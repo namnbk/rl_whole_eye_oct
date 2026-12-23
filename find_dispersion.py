@@ -19,10 +19,10 @@ Results on the local data (3 B-scans per scan, frames 30/125/220):
   * anterior, reference: a2 = -44.3, a3 = 0.
 
 Usage:
-    python find_dispersion.py data/aeaa3e820aa7 --channel retina
-    python find_dispersion.py data/aeaa3e820aa7 --channel retina --scans 000 001 --a3
-    python find_dispersion.py data/aeaa3e820aa7 --channel anterior --method reference
-    python find_dispersion.py data/aeaa3e820aa7 --channel anterior --method sharpness
+    python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel retina
+    python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel retina --scans 000 001 --a3
+    python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel anterior --method reference
+    python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel anterior --method sharpness
 """
 
 from __future__ import annotations

@@ -19,13 +19,14 @@ Metrics (per scan, median over the sampled B-scans):
 Score = mean rank over the six metrics (rank 1 = best, ties share the average rank;
 ret_motion ranked low-to-high). Equal scores are broken by lower ret_motion.
 
-Data sources:
-  local:   python rank_scans.py data/aeaa3e820aa7
-  remote:  python rank_scans.py --remote c3ec94f00f52 [--workers 6]
+Data sources (run from anywhere; paths below are relative to the repo root):
+  local:   python scan_selection/rank_scans.py data/representatives/aeaa3e820aa7
+  remote:  python scan_selection/rank_scans.py --remote c3ec94f00f52 [--workers 6] [--scans 000 005 010]
            streams the raw TIFs out of the release zips (urls.txt + data/_zip_index.json)
            without writing them to disk. The zip members are deflate-compressed, so every file
-           is decompressed from its start: ~2.7 GB streamed per scan.
-Writes scan_quality/<pid>.csv.
+           is decompressed from its start: ~2.7 GB streamed per scan. --scans limits the ranking
+           to a subset of raw scan indices (a ranking is then only relative to that subset).
+Writes scan_selection/scan_quality/<pid>.csv.
 """
 
 from __future__ import annotations
@@ -43,7 +44,8 @@ import numpy as np
 from scipy.ndimage import uniform_filter
 from scipy.stats import rankdata
 
-REPO = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent          # scan_selection/
+REPO = HERE.parent                              # repo root: reconstruction modules, urls.txt, data/
 sys.path.insert(0, str(REPO))
 from find_dispersion import depth_amplitude, sharpness  # noqa: E402
 from reconstruct_anterior import A2 as ANTERIOR_A2  # noqa: E402
@@ -186,6 +188,7 @@ def main() -> None:
     ap.add_argument("patient_dir", type=Path, nargs="?")
     ap.add_argument("--remote", metavar="PID", help="stream this participant's raw scans from the release")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--scans", nargs="*", help="only rank these raw scan indices, e.g. 000 005 010")
     args = ap.parse_args()
     if args.remote:
         pid, sources = args.remote, remote_sources(args.remote)
@@ -193,13 +196,15 @@ def main() -> None:
         pid, sources = args.patient_dir.name, local_sources(args.patient_dir.resolve())
     else:
         sys.exit("Give a patient_dir or --remote PID")
+    if args.scans:
+        sources = {s: v for s, v in sources.items() if s in set(args.scans)}
     if not sources:
         sys.exit(f"No raw scans found for {pid}")
     print(f"{pid}: ranking {len(sources)} scans on B-scans {FRAMES}")
     with ThreadPoolExecutor(args.workers) as ex:
         rows = list(ex.map(lambda kv: evaluate(*kv), sorted(sources.items())))
     rows = rank(rows)
-    out = REPO / "scan_quality" / f"{pid}.csv"
+    out = HERE / "scan_quality" / f"{pid}.csv"
     out.parent.mkdir(exist_ok=True)
     cols = ["scan_idx", "score", *METRICS, "ret_a2", *[f"rank_{m}" for m in METRICS]]
     with open(out, "w", newline="") as f:

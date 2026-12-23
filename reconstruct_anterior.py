@@ -22,9 +22,9 @@ Notes:
 
 Usage:
     # Check the recipe against the provided processed data for one participant
-    python reconstruct_anterior.py data/aeaa3e820aa7 --validate
+    python reconstruct_anterior.py <data_dir>/aeaa3e820aa7 --validate
     # Reconstruct one raw scan to a TIF (optionally direction-corrected)
-    python reconstruct_anterior.py data/6aa9bd739ab3 --scan 002 --out out/6aa9_002_bscans.tif
+    python reconstruct_anterior.py <data_dir>/6aa9bd739ab3 --scan 002 --out out/6aa9_002_bscans.tif
 """
 
 from __future__ import annotations

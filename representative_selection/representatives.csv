@@ -1,0 +1,36 @@
+pid_hash,role,reason,age,ipd,visual_aid,rx_od,refraction,age_group,n_raw_scans,n_processed_scans,locally_available
+aeaa3e820aa7,core,forced (locally available),53,62.0,None,,none,50-59,5,5,yes
+c3ec94f00f52,core,forced (locally available),70,67.0,Prescription Glasses,2.25,hyperope,60+,28,28,yes
+67b94c307025,core,optimised balance,20,60.5,None,,none,18-29,29,28,no
+9f474b51c375,core,optimised balance,23,61.0,None,,none,18-29,29,29,no
+13a461a721f1,core,optimised balance,23,65.5,None,,none,18-29,30,30,no
+f1e0355b6d4b,core,optimised balance,24,61.5,None,,none,18-29,30,29,no
+080187a6d4be,core,optimised balance,25,66.0,Prescription Glasses,0.0,other,18-29,25,25,no
+4dd33f463ef6,core,optimised balance,25,64.0,Contacts,-0.5,myope,18-29,26,26,no
+cd001d72324f,core,optimised balance,28,62.5,None,,none,18-29,16,12,no
+476609e81359,core,optimised balance,29,64.0,Prescription Glasses,-1.0,myope,18-29,9,9,no
+69ef27e9e134,core,optimised balance,30,57.5,None,,none,30-39,25,25,no
+b74202d98d06,core,optimised balance,31,59.5,Prescription Glasses,-5.75,myope,30-39,35,35,no
+033b41e5d01b,core,optimised balance,32,58.5,None,,none,30-39,25,23,no
+c8d0049e8b33,core,optimised balance,35,62.5,Prescription Glasses,-6.5,high myope,30-39,30,30,no
+f850ba8b9e11,core,optimised balance,35,66.0,Prescription Glasses,1.25,hyperope,30-39,29,29,no
+ea4e4c6ee21b,core,optimised balance,35,65.0,Contacts,-4.0,myope,30-39,18,18,no
+21c8e6bf9af1,core,optimised balance,36,62.5,Prescription Glasses,-3.0,myope,30-39,16,16,no
+bade52e74805,core,optimised balance,39,58.0,Prescription Glasses,-3.25,myope,30-39,26,24,no
+dac48ef79036,core,optimised balance,40,65.0,Contacts,-2.75,myope,40-49,22,20,no
+d4247662baa7,core,optimised balance,42,65.5,None,,none,40-49,36,36,no
+0dfc65a007de,core,optimised balance,42,63.5,None,,none,40-49,19,15,no
+b643e6118d15,core,optimised balance,43,69.0,None,,none,40-49,30,30,no
+e5eca835be93,core,optimised balance,43,65.0,None,,none,40-49,30,25,no
+874161a6a832,core,optimised balance,45,61.0,Prescription Glasses,-0.5,myope,40-49,32,29,no
+bb72dc557228,core,optimised balance,48,69.0,None,,none,40-49,19,17,no
+63e6f914c31a,core,optimised balance,50,64.5,None,,none,50-59,34,34,no
+fc6cb4513b7b,core,optimised balance,52,70.0,None,,none,50-59,29,29,no
+6c074d1abfb3,core,optimised balance,55,62.0,Prescription Glasses,-1.0,myope,50-59,29,27,no
+c332b94c5046,core,optimised balance,62,68.5,None,,none,60+,21,19,no
+4aa16ee44c46,core,optimised balance,64,60.5,None,,none,60+,25,20,no
+6aa9bd739ab3,edge,high myope (Rx <= -6 D); locally available,28,60.5,Contacts,-8.0,high myope,18-29,5,2,yes
+c4516757dc70,edge,oldest participant,74,63.0,Contacts,0.0,other,60+,28,28,no
+707670fb2652,edge,youngest participant,18,63.0,None,,none,18-29,23,19,no
+1df7258f1b97,edge,strongest hyperope,47,68.5,Prescription Glasses,6.25,hyperope,40-49,22,22,no
+a9b5a76d5391,edge,extends IPD range (above core range 57.5-70 mm),56,73.5,Contacts,-1.0,myope,50-59,10,7,no

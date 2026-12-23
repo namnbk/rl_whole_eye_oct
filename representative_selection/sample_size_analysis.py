@@ -23,7 +23,8 @@ Also printed: analytic sample sizes (with finite-population correction) for esti
 to +-10 pp, or mean age to +-3 years, at 95% confidence; and how many random picks are needed to
 include each rare subgroup with 95% probability.
 
-Usage: python sample_size_analysis.py [--out figures/representative_sample_size.png]
+Usage (from anywhere): python representative_selection/sample_size_analysis.py
+Writes representative_selection/figures/representative_sample_size.png.
 """
 
 from __future__ import annotations
@@ -36,7 +37,8 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent          # representative_selection/
+REPO = HERE.parent                              # repo root (data/ lives here)
 NS = [5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 100, 120]
 DRAWS = 1000
 AGE_GROUPS = ["18-29", "30-39", "40-49", "50-59", "60+"]
@@ -52,17 +54,21 @@ def num(x):
 
 def load_population() -> list[dict]:
     idx = json.loads((REPO / "data" / "_zip_index.json").read_text())
-    cats = defaultdict(set)
+    cats, scans = defaultdict(set), defaultdict(lambda: defaultdict(set))
     for info in idx.values():
         for member, _ in info["members"]:
             if "/" in member:
-                cats[member.split("/")[0]].add(info["category"])
+                pid = member.split("/")[0]
+                cats[pid].add(info["category"])
+                if len(parts := member.split("/")[1].split("_")) > 2:
+                    scans[pid][info["category"]].add(parts[1])
     pop = []
     for r in csv.DictReader(open(REPO / "data" / "demographics_all.csv")):
         if "raw_data" not in cats[r["pid_hash"]]:
             continue
         age, ipd, rx = num(r["age"]), num(r["ipd"]), num(r["prescription_od"])
-        if rx is not None and abs(rx) > 15:      # obvious typos (-150, +425)
+        rx_typo = rx is not None and abs(rx) > 15   # obvious data-entry typos (-150, +425)
+        if rx_typo:
             rx = None
         if r["visual_aid"] == "None" and r["prescription_od"] == "":
             refr = "none"
@@ -76,7 +82,9 @@ def load_population() -> list[dict]:
             refr = "hyperope"
         ag = None if age is None else AGE_GROUPS[0 if age < 30 else min(int(age) // 10 - 2, 4)]
         pop.append({"pid": r["pid_hash"], "age": age, "ipd": ipd, "aid": r["visual_aid"] or "(blank)",
-                    "refr": refr, "age_group": ag or "?", "stratum": f"{ag}|{refr}"})
+                    "rx_od": rx, "rx_typo": rx_typo, "refr": refr, "age_group": ag or "?", "stratum": f"{ag}|{refr}",
+                    "n_raw": len(scans[r["pid_hash"]]["raw_data"]),
+                    "n_processed": len(scans[r["pid_hash"]]["processed_data"])})
     return pop
 
 
@@ -122,7 +130,7 @@ def metrics(pop, pick):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", type=Path, default=REPO / "figures" / "representative_sample_size.png")
+    ap.add_argument("--out", type=Path, default=HERE / "figures" / "representative_sample_size.png")
     args = ap.parse_args()
     pop = load_population()
     N = len(pop)

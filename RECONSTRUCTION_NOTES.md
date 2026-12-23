@@ -225,7 +225,7 @@ On a different pair (raw001→proc000, frames 7 and 200), not used for fitting, 
 **98.61%** exact. I stopped there. The remaining ±1 differences are most likely tiny
 floating-point or constant details of the authors' implementation.
 
-### Step 8. Final validation (`python reconstruct_anterior.py data/<pid> --validate`)
+### Step 8. Final validation (`python reconstruct_anterior.py <data_dir>/<pid> --validate`)
 
 Frames 0, 125 and 249 of each content-matched pair:
 
@@ -345,9 +345,9 @@ Each scan uses frames 30, 125 and 220.
 **Reproduce:**
 
 ```bash
-python find_dispersion.py data/aeaa3e820aa7 --channel retina            # sharpness, all raw retina scans
-python find_dispersion.py data/aeaa3e820aa7 --channel retina --a3       # also fit the cubic term
-python find_dispersion.py data/aeaa3e820aa7 --channel anterior --method reference   # anterior, vs released bscans
+python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel retina            # sharpness, all raw retina scans
+python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel retina --a3       # also fit the cubic term
+python find_dispersion.py <data_dir>/aeaa3e820aa7 --channel anterior --method reference   # anterior, vs released bscans
 ```
 
 `--method reference` repeats the anterior fit of step 4 against the released `*_bscans.tif`. It

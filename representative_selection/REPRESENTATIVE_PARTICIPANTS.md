@@ -1,7 +1,9 @@
 # Representative participants and scan selection
 
-This note records which three participants we use as representatives, why we chose them, and
-which scans (`scan_idx`) to work with for each.
+This note records an earlier, exploratory choice of three participants and of which scans
+(`scan_idx`) to work with for each. All three are part of the final 35-participant selection in
+`METHODS.md`: `aeaa3e820aa7` and `c3ec94f00f52` are forced into the core, and `6aa9bd739ab3` is the
+high-myopia edge case. The scan-level tools now live in `../scan_selection/`.
 
 ## 1. The three participants
 
@@ -47,7 +49,7 @@ The scanned eye is the right eye, so OD is the prescription that matters. The RE
 **Rank by capture, not by channel.** A raw `scan_idx` is one simultaneous capture of both
 channels: anterior TIF, retina TIF and the two waveforms. So each scan gets one joint score.
 
-**Metrics.** `rank_scans.py` reconstructs nine even B-scans per scan (frames 20, 46, …, 228).
+**Metrics.** `scan_selection/rank_scans.py` reconstructs nine even B-scans per scan (frames 20, 46, …, 228).
 Using even frames only means the back-and-forth scan pattern doesn't matter.
 
 | Metric | Channel | What it catches |
@@ -69,7 +71,7 @@ with its true processed partner and ≤ 0.36 with any other.
 
 ## 3. Results per participant
 
-Full tables are in `scan_quality/<pid>.csv`.
+Full tables are in `scan_selection/scan_quality/<pid>.csv`.
 
 - **`aeaa3e820aa7`.** All 5 scans are close; scores run 2.17 to 3.67. 003 and 004 tie at
   2.17, and **004** wins the tie-break on motion (9.23 vs 9.40). Both are numbered the same in
@@ -90,7 +92,9 @@ from bad.
 
 ## 4. What is on disk
 
-All three participant folders are in `data/representatives/<pid>/`.
+All three participant folders are now in `E:/Nam_Dataset/representatives/<pid>/` (moved off C:).
+A 5.5 GB duplicate of `c3ec94f00f52` was re-downloaded into `data/representatives/` by mistake
+while testing `download_best_scan.py`; see below.
 
 | Participant | Raw (anterior + retina + both waveforms) | Processed (bscans, seg, boundary, point cloud) |
 |---|---|---|
@@ -103,16 +107,18 @@ remotely, we downloaded segmentation, boundary, point cloud and waveform files f
 That was only to try pairing by masks, which didn't separate the scans. Those extra files have
 been deleted.
 
-Reproduce:
+Reproduce (from the repo root; `DATA=E:/Nam_Dataset/representatives`):
 
 ```bash
-python rank_scans.py data/representatives/aeaa3e820aa7                     # local scans
-python rank_scans.py --remote c3ec94f00f52 --workers 6                     # streams ~2.7 GB per scan; needs urls.txt
-python reconstruct_anterior.py data/representatives/c3ec94f00f52 --validate # raw <-> processed pairing + recipe check
+python scan_selection/rank_scans.py $DATA/aeaa3e820aa7                       # local scans
+python scan_selection/rank_scans.py --remote c3ec94f00f52 --workers 6         # streams ~2.7 GB per scan; needs urls.txt
+python reconstruct_anterior.py $DATA/c3ec94f00f52 --validate                  # raw <-> processed pairing + recipe check
+RLOCT_REPRESENTATIVES_DIR=$DATA python scan_selection/download_best_scan.py aeaa3e820aa7 --top 2 --local-only
 ```
 
-`--remote` needs `urls.txt` (the signed URL list from the landing page, git-ignored) in the
-repo root, and it reads `data/_zip_index.json`.
+`--remote` and any real download need `urls.txt` (the signed URL list from the landing page,
+git-ignored) in the repo root; all of them read `data/_zip_index.json`. The raw <-> processed
+pairs found so far are logged in `scan_selection/download_log.csv`.
 
 ## 5. Caveats
 
