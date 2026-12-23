@@ -200,8 +200,13 @@ def main() -> None:
         sources = {s: v for s, v in sources.items() if s in set(args.scans)}
     if not sources:
         sys.exit(f"No raw scans found for {pid}")
+    rank_and_save(pid, sources, args.workers)
+
+
+def rank_and_save(pid: str, sources: dict, workers: int = 4) -> list[dict]:
+    """Evaluate + rank the given {scan_idx: {channel: source}} and write scan_quality/<pid>.csv."""
     print(f"{pid}: ranking {len(sources)} scans on B-scans {FRAMES}")
-    with ThreadPoolExecutor(args.workers) as ex:
+    with ThreadPoolExecutor(workers) as ex:
         rows = list(ex.map(lambda kv: evaluate(*kv), sorted(sources.items())))
     rows = rank(rows)
     out = HERE / "scan_quality" / f"{pid}.csv"
@@ -215,6 +220,7 @@ def main() -> None:
     print(f"\nRanking (best first), saved {out}:")
     for r in rows:
         print(f"  {r['scan_idx']}  score {r['score']:.2f}  " + "  ".join(f"{m} {r.get(m, float('nan')):.3g}" for m in METRICS))
+    return rows
 
 
 if __name__ == "__main__":

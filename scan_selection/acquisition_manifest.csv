@@ -1,0 +1,7 @@
+pid_hash,raw_scan,processed_scan,pair_corr,rank_position,n_ranked,rank_score,retina_a2,retina_a3,retina_sharpness,anterior_a2,anterior_ref_corr,data_dir,date
+6aa9bd739ab3,000,001,0.9999,4,5,3.0833,-267.0,0.0,27.521,-44.3,0.99997,E:\Nam_Dataset\representatives\6aa9bd739ab3,2026-12-22
+6aa9bd739ab3,001,000,0.9999,3,5,2.75,-268.2,0.0,35.753,-44.3,0.99997,E:\Nam_Dataset\representatives\6aa9bd739ab3,2026-12-22
+aeaa3e820aa7,003,003,1.0000,2,5,2.1667,-272.0,0.0,54.797,-44.3,0.99997,E:\Nam_Dataset\representatives\aeaa3e820aa7,2026-12-22
+aeaa3e820aa7,004,004,1.0000,1,5,2.1667,-273.6,0.0,52.159,-44.3,0.99997,E:\Nam_Dataset\representatives\aeaa3e820aa7,2026-12-22
+c3ec94f00f52,012,023,1.0000,2,28,10.75,-269.3,0.0,53.329,-44.3,0.99997,E:\Nam_Dataset\representatives\c3ec94f00f52,2026-12-22
+c3ec94f00f52,019,025,1.0000,1,28,9.75,-268.6,0.0,54.252,-44.3,0.99997,E:\Nam_Dataset\representatives\c3ec94f00f52,2026-12-22
